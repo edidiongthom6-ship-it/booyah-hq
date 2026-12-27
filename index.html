@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOYAH HQ — Free Fire Community Hub, Live Chat, Level-Up Bots &amp; V-Badge</title>
+  <meta name="description" content="Premium Free Fire community gaming hub featuring real-time squad live chat, interactive level-up bots and aim trainer, V-Badge verified player directory, and live leaderboards." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2L28 8.5V16.5C28 23.2 22.8 28.4 16 30C9.2 28.4 4 23.2 4 16.5V8.5L16 2Z' fill='%23181b23' stroke='%23ff7a18' stroke-width='2'/%3E%3Cpath d='M16 8L21.5 18.5H17.6L16 24L10.5 14.5H14.4L16 8Z' fill='%23ff7a18'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button class="brand" data-nav="home" aria-label="BOOYAH HQ Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M16 2L28 8.5V16.5C28 23.2 22.8 28.4 16 30C9.2 28.4 4 23.2 4 16.5V8.5L16 2Z" fill="#181b23" stroke="#ff7a18" stroke-width="2"/>
+            <path d="M16 8L21.5 18.5H17.6L16 24L10.5 14.5H14.4L16 8Z" fill="#ff7a18"/>
+          </svg>
+        </span>
+        <span class="brand-text">BOOYAH<span>HQ</span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-link active" data-nav="home" id="nav-home">Arena</button>
+        <button class="nav-link" data-nav="chat" id="nav-chat">
+          Live Chat
+          <span class="nav-count" id="nav-chat-badge">24</span>
+        </button>
+        <button class="nav-link" data-nav="bots" id="nav-bots">Level-Up Bots</button>
+        <button class="nav-link" data-nav="vbadge" id="nav-vbadge">V-Badge</button>
+        <button class="nav-link" data-nav="leaderboard" id="nav-leaderboard">Leaderboard</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="server-chip" id="header-server-btn" title="Switch active server region">
+          <span class="status-dot"></span>
+          <span id="header-server-label">AFR</span>
+        </button>
+
+        <button class="profile-trigger" id="open-profile-btn" aria-label="Open player profile">
+          <img src="assets/avatar-sniper.jpg" alt="Your avatar" id="header-avatar" class="avatar-xs" />
+          <div class="profile-meta">
+            <span class="profile-name-row">
+              <span id="header-ign">Striker_NG</span>
+              <span id="header-vbadge-slot" class="vbadge-slot"></span>
+            </span>
+            <span class="profile-lv-row">LV.<span id="header-level">12</span> &middot; <span id="header-coins">450</span> BC</span>
+          </div>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <button class="mobile-nav-link active" data-nav="home">Arena</button>
+      <button class="mobile-nav-link" data-nav="chat">Live Chat</button>
+      <button class="mobile-nav-link" data-nav="bots">Level-Up Bots</button>
+      <button class="mobile-nav-link" data-nav="vbadge">V-Badge Center</button>
+      <button class="mobile-nav-link" data-nav="leaderboard">Leaderboard</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== HOME / ARENA VIEW ==================== -->
+    <section class="view active" id="view-home" aria-label="Arena home">
+      <div class="hero">
+        <img src="assets/hero.jpg" alt="Tactical squad overlooking a coastal island battlefield at sunset" class="hero-bg" />
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <p class="hero-kicker">Season 49 &middot; Community Operations</p>
+          <h1 class="hero-title">Squad Up. Level Fast. Earn The V-Badge.</h1>
+          <p class="hero-subtitle">
+            Connect with Free Fire players in real-time squad channels, run automated community level-up and aim-drill bots, and verify official V-Badge creators and esports pros.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" data-nav="chat" id="hero-chat-cta">Enter Live Chat</button>
+            <button class="btn btn-secondary" data-nav="bots" id="hero-bots-cta">Launch Level-Up Bots</button>
+            <button class="btn btn-ghost" data-nav="vbadge" id="hero-vbadge-cta">V-Badge Directory</button>
+          </div>
+        </div>
+
+        <div class="hero-telemetry">
+          <div class="telemetry-region-group" role="group" aria-label="Server region">
+            <button class="region-pill active" data-region="AFR">AFR</button>
+            <button class="region-pill" data-region="IND">IND</button>
+            <button class="region-pill" data-region="LATAM">LATAM</button>
+            <button class="region-pill" data-region="SEA">SEA</button>
+            <button class="region-pill" data-region="MENA">MENA</button>
+            <button class="region-pill" data-region="EU">EU</button>
+          </div>
+          <div class="telemetry-stats">
+            <div class="telemetry-stat">
+              <span class="stat-val" id="hero-online-count">1,482</span>
+              <span class="stat-lbl">Players Online</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="stat-val" id="hero-bots-active">4/4</span>
+              <span class="stat-lbl">Bots Ready</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="stat-val" id="hero-verified-count">6</span>
+              <span class="stat-lbl">V-Badge Online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player Progress Strip -->
+      <div class="container section-tight">
+        <div class="progress-strip">
+          <div class="progress-strip-left">
+            <span class="progress-lv-badge">LV.<span id="home-level">12</span></span>
+            <div>
+              <div class="progress-title-row">
+                <strong id="home-ign">Striker_NG</strong>
+                <span id="home-vbadge-slot" class="vbadge-slot"></span>
+                <span class="tier-label" id="home-rank-tier">Diamond II</span>
+              </div>
+              <div class="xp-bar-wrap">
+                <div class="xp-bar-fill" id="home-xp-fill" style="width: 42%;"></div>
+              </div>
+              <p class="xp-caption"><span id="home-xp-curr">420</span> / <span id="home-xp-next">1000</span> XP to Level <span id="home-next-level">13</span></p>
+            </div>
+          </div>
+          <div class="progress-strip-right">
+            <button class="btn btn-primary btn-sm" id="home-daily-claim-btn">Claim Daily Drop (+120 XP)</button>
+            <button class="btn btn-secondary btn-sm" data-nav="vbadge" id="home-verify-btn">Apply for V-Badge</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Pillars Preview -->
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Core Systems</h2>
+            <p class="section-desc">Everything squads need to coordinate matches, grind community levels, and verify official partners.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-panel">
+            <div class="feature-top">
+              <span class="feature-index">01</span>
+              <span class="feature-status online">Live Feed</span>
+            </div>
+            <h3>Multi-Channel Squad Chat</h3>
+            <p>Drop into Global Booyah, Rank Push, Custom Rooms, Guild Recruit, or the verified V-Badge Lounge with slash commands, replies, and reactions.</p>
+            <div class="mini-chat-preview" id="home-chat-preview"></div>
+            <button class="btn btn-secondary btn-block" data-nav="chat">Open Live Chat</button>
+          </article>
+
+          <article class="feature-panel">
+            <div class="feature-top">
+              <span class="feature-index">02</span>
+              <span class="feature-status amber">XP Engine</span>
+            </div>
+            <h3>Level-Up Bots &amp; Aim Trainer</h3>
+            <p>Run automated community XP quests, sharpen drag-headshot timing in the live firing drill, broadcast custom room IDs, and test skill combos.</p>
+            <div class="mini-bot-stats">
+              <div><span class="mono-num" id="home-bot-mult">1.2×</span><span>Multiplier</span></div>
+              <div><span class="mono-num" id="home-bot-runs">0</span><span>Bot Runs</span></div>
+              <div><span class="mono-num" id="home-aim-best">—</span><span>Best Drill</span></div>
+            </div>
+            <button class="btn btn-secondary btn-block" data-nav="bots">Manage Bots</button>
+          </article>
+
+          <article class="feature-panel">
+            <div class="feature-top">
+              <span class="feature-index">03</span>
+              <span class="feature-status gold">Verified</span>
+            </div>
+            <h3>V-Badge Verification System</h3>
+            <p>Inspect official Partner Program creators, esports pros, and guild leaders. Check eligibility criteria and test V-Badge activation on your profile.</p>
+            <div class="mini-vbadge-list" id="home-vbadge-preview"></div>
+            <button class="btn btn-secondary btn-block" data-nav="vbadge">Explore V-Badge Center</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Featured Verified Players Strip -->
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Featured V-Badge Partners</h2>
+            <p class="section-desc">Click any verified player card to inspect UID, guild affiliation, badge serial ID, and stats.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-nav="vbadge">View Full Directory &rarr;</button>
+        </div>
+        <div class="featured-partners-grid" id="featured-partners-grid"></div>
+      </div>
+
+      <!-- Weekly Scrim Schedule -->
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Community Scrims &amp; Events</h2>
+            <p class="section-desc">Schedule generated by RoomHost Bot for your active region.</p>
+          </div>
+        </div>
+        <div class="events-list" id="events-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVE CHAT VIEW ==================== -->
+    <section class="view" id="view-chat" aria-label="Live squad chat">
+      <div class="chat-shell">
+        <!-- Left Sidebar: Channels -->
+        <aside class="chat-sidebar" id="chat-channels-panel">
+          <div class="chat-sidebar-head">
+            <h2>Channels</h2>
+            <button class="icon-btn mobile-only" id="close-channels-btn" aria-label="Close channels">&times;</button>
+          </div>
+          <div class="channel-list" id="channel-list"></div>
+
+          <div class="sidebar-divider"></div>
+          <div class="chat-sidebar-section">
+            <span class="sidebar-label">Bot Quick Commands</span>
+            <div class="cmd-list">
+              <button class="cmd-item" data-cmd="/room"><code>/room</code> Drop custom room</button>
+              <button class="cmd-item" data-cmd="/xp"><code>/xp</code> Check level &amp; streak</button>
+              <button class="cmd-item" data-cmd="/rank"><code>/rank</code> Show rank card</button>
+              <button class="cmd-item" data-cmd="/combo"><code>/combo</code> Meta skill combo</button>
+              <button class="cmd-item" data-cmd="/help"><code>/help</code> List commands</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: Chat Stream -->
+        <div class="chat-main">
+          <div class="chat-topbar">
+            <div class="chat-topbar-left">
+              <button class="icon-btn mobile-only" id="open-channels-btn" aria-label="Open channels">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h16" stroke-linecap="round"/></svg>
+              </button>
+              <div>
+                <div class="channel-heading">
+                  <span id="active-channel-name">#global-booyah</span>
+                  <span class="channel-lock-tag" id="active-channel-lock" hidden>V-Badge Lounge</span>
+                </div>
+                <p class="channel-topic" id="active-channel-topic">Main lobby for squads, callouts, and match highlights.</p>
+              </div>
+            </div>
+
+            <div class="chat-topbar-controls">
+              <label class="toggle-chip" title="Show only V-Badge verified messages">
+                <input type="checkbox" id="chat-vbadge-filter" />
+                <span>V-Badge Only</span>
+              </label>
+              <input type="search" id="chat-search-input" class="chat-search" placeholder="Filter messages..." aria-label="Filter messages" />
+              <button class="icon-btn" id="chat-live-toggle" title="Pause or resume live community chatter" aria-pressed="true">
+                <span class="live-indicator" id="live-indicator"></span>
+                <span class="btn-inline-txt" id="live-toggle-label">Live</span>
+              </button>
+              <button class="icon-btn" id="chat-sfx-toggle" title="Toggle subtle sound effects" aria-pressed="false">
+                <span id="sfx-label">SFX Off</span>
+              </button>
+              <button class="icon-btn mobile-only" id="open-roster-btn" aria-label="Online players">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lounge Gate Banner (when user enters #v-badge-lounge without V-Badge) -->
+          <div class="lounge-gate-banner" id="lounge-gate-banner" hidden>
+            <div>
+              <strong>V-Badge Exclusive Lounge</strong>
+              <p>Only verified V-Badge partners can post here. You can read live partner chatter or activate V-Badge verification to unlock posting.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" id="lounge-unlock-btn">Get V-Badge</button>
+          </div>
+
+          <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
+          <div class="typing-bar" id="typing-bar" aria-live="polite"></div>
+
+          <!-- Reply Preview -->
+          <div class="reply-bar" id="reply-bar" hidden>
+            <span>Replying to <strong id="reply-target-name"></strong>: <em id="reply-target-text"></em></span>
+            <button class="icon-btn" id="cancel-reply-btn" aria-label="Cancel reply">&times;</button>
+          </div>
+
+          <!-- Composer -->
+          <form class="chat-composer" id="chat-form">
+            <div class="composer-chips">
+              <button type="button" class="chip-btn" data-insert="/room ">/room</button>
+              <button type="button" class="chip-btn" data-insert="/xp">/xp</button>
+              <button type="button" class="chip-btn" data-insert="/rank">/rank</button>
+              <button type="button" class="chip-btn" data-insert="/combo">/combo</button>
+              <button type="button" class="chip-btn" data-insert="/uid">/uid</button>
+              <button type="button" class="chip-btn" data-insert="Anyone up for CS Ranked? ">LF Squad</button>
+            </div>
+            <div class="composer-row">
+              <input type="text" id="chat-input" maxlength="260" autocomplete="off" placeholder="Message #global-booyah or type /help..." />
+              <button type="submit" class="btn btn-primary" id="chat-send-btn">Send</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Sidebar: Online Roster -->
+        <aside class="chat-roster" id="chat-roster-panel">
+          <div class="chat-sidebar-head">
+            <h2>Online <span class="muted-count" id="roster-count">0</span></h2>
+            <button class="icon-btn mobile-only" id="close-roster-btn" aria-label="Close roster">&times;</button>
+          </div>
+          <div class="roster-scroll" id="roster-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL-UP BOTS VIEW ==================== -->
+    <section class="view" id="view-bots" aria-label="Level-up bots">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h1>Level-Up Bot Command Center</h1>
+            <p class="section-desc">Safe community XP, aim training, custom room hosting, and guild strategy bots. Level up your Booyah HQ profile and bot tiers — no game exploits or server modifications.</p>
+          </div>
+          <div class="head-controls">
+            <label class="toggle-chip toggle-chip-lg">
+              <input type="checkbox" id="auto-grind-toggle" />
+              <span>Auto-XP Loop</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Telemetry Strip -->
+        <div class="bot-telemetry-bar">
+          <div class="bt-stat bt-level">
+            <span class="bt-lbl">Account Level</span>
+            <div class="bt-val-row">
+              <strong class="mono-num">LV.<span id="bot-player-level">12</span></strong>
+              <span class="tier-label" id="bot-player-tier">Diamond II</span>
+            </div>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="bot-xp-fill" style="width: 42%;"></div>
+            </div>
+            <span class="bt-sub"><span id="bot-xp-curr">420</span> / <span id="bot-xp-next">1000</span> XP</span>
+          </div>
+          <div class="bt-stat">
+            <span class="bt-lbl">Booyah Coins</span>
+            <strong class="mono-num gold-txt" id="bot-coins-val">450</strong>
+            <span class="bt-sub">Used for bot upgrades</span>
+          </div>
+          <div class="bt-stat">
+            <span class="bt-lbl">XP Multiplier</span>
+            <strong class="mono-num amber-txt" id="bot-mult-val">1.2×</strong>
+            <span class="bt-sub" id="bot-streak-val">Day 3 Streak</span>
+          </div>
+          <div class="bt-stat">
+            <span class="bt-lbl">Active Bots</span>
+            <strong class="mono-num" id="bot-active-count">4 / 4</strong>
+            <span class="bt-sub" id="bot-loop-status">Manual Mode</span>
+          </div>
+        </div>
+
+        <!-- Bots Grid -->
+        <div class="bots-grid" id="bots-grid"></div>
+
+        <!-- Live Bot Console & Guild Coach Tool -->
+        <div class="bots-lower-grid">
+          <div class="console-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <img src="assets/avatar-bot.jpg" alt="Bot telemetry unit" class="avatar-xs" />
+                <h3>Bot Activity Console</h3>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="clear-console-btn">Clear Log</button>
+            </div>
+            <div class="console-log" id="bot-console-log" role="log" aria-live="polite"></div>
+          </div>
+
+          <div class="coach-panel">
+            <div class="panel-header">
+              <h3>GuildCoach — Skill Combo Builder</h3>
+              <button class="btn btn-secondary btn-sm" id="share-combo-btn">Share to Chat</button>
+            </div>
+            <p class="panel-desc">Build a 1 Active + 3 Passive loadout to calculate rush/defense synergy and earn combo mastery XP.</p>
+
+            <div class="combo-builder">
+              <div class="combo-field">
+                <label for="combo-active">Active Skill</label>
+                <select id="combo-active"></select>
+              </div>
+              <div class="combo-passives">
+                <div class="combo-field">
+                  <label for="combo-p1">Passive 1</label>
+                  <select id="combo-p1"></select>
+                </div>
+                <div class="combo-field">
+                  <label for="combo-p2">Passive 2</label>
+                  <select id="combo-p2"></select>
+                </div>
+                <div class="combo-field">
+                  <label for="combo-p3">Passive 3</label>
+                  <select id="combo-p3"></select>
+                </div>
+              </div>
+              <div class="combo-summary" id="combo-summary"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== V-BADGE CENTER VIEW ==================== -->
+    <section class="view" id="view-vbadge" aria-label="V-Badge verified system">
+      <div class="container section">
+        <div class="vbadge-hero-banner">
+          <div class="vbadge-hero-left">
+            <div class="vbadge-emblem-lg" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+                <path d="M32 4L56 14V31C56 45.2 45.5 55.6 32 60C18.5 55.6 8 45.2 8 31V14L32 4Z" fill="#231c10" stroke="#f5b935" stroke-width="3"/>
+                <path d="M32 10L50 17.5V30.8C50 41.6 42.1 49.9 32 53.6C21.9 49.9 14 41.6 14 30.8V17.5L32 10Z" fill="url(#vbGrad)"/>
+                <path d="M22 22H28.8L32 35.8L35.2 22H42L35.1 44H28.9L22 22Z" fill="#18120a"/>
+                <defs>
+                  <linearGradient id="vbGrad" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ffd96a"/>
+                    <stop offset="0.55" stop-color="#f5b935"/>
+                    <stop offset="1" stop-color="#d48112"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <h1>V-Badge Verified Center</h1>
+              <p>Authenticate official Free Fire partner creators, esports champions, and guild commanders. Verified players earn the V-Badge seal across Live Chat, Leaderboards, and the <strong style="color:var(--gold);">#v-badge-lounge</strong>.</p>
+            </div>
+          </div>
+          <div class="vbadge-hero-status" id="user-vbadge-status-box"></div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="directory-controls">
+          <div class="filter-tabs" id="vbadge-tier-filters" role="tablist">
+            <button class="filter-tab active" data-tier="all">All Verified</button>
+            <button class="filter-tab" data-tier="Official Partner">Official Partner</button>
+            <button class="filter-tab" data-tier="Esports Pro">Esports Pro</button>
+            <button class="filter-tab" data-tier="Creator Gold">Creator Gold</button>
+            <button class="filter-tab" data-tier="Community Lead">Community Lead</button>
+          </div>
+          <div class="directory-search-row">
+            <input type="search" id="vbadge-search" placeholder="Search IGN, UID or guild..." aria-label="Search verified players" />
+            <select id="vbadge-region-filter" aria-label="Filter by region">
+              <option value="all">All Regions</option>
+              <option value="AFR">Africa (AFR)</option>
+              <option value="IND">India (IND)</option>
+              <option value="LATAM">LATAM</option>
+              <option value="SEA">SEA</option>
+              <option value="MENA">MENA</option>
+              <option value="EU">Europe (EU)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Verified Directory Grid -->
+        <div class="verified-grid" id="verified-directory-grid"></div>
+
+        <!-- Application Form -->
+        <div class="apply-section" id="vbadge-apply-section">
+          <div class="apply-info">
+            <h2>Apply for V-Badge Verification</h2>
+            <p>Submit your Free Fire UID, creator or competitive credentials, and guild info. Our automated eligibility check evaluates your profile immediately.</p>
+            <ul class="eligibility-list" id="eligibility-list">
+              <li id="chk-ign"><span class="chk-icon">○</span> Valid in-game nickname (3+ chars)</li>
+              <li id="chk-uid"><span class="chk-icon">○</span> Valid Free Fire UID (8–12 digits)</li>
+              <li id="chk-role"><span class="chk-icon">○</span> Partner category &amp; platform handle</li>
+              <li id="chk-level"><span class="chk-icon">○</span> Community Level 5+ on BOOYAH HQ</li>
+            </ul>
+            <p class="disclaimer-note">Community verification preview: activating V-Badge here updates your profile inside BOOYAH HQ and does not modify your official Garena Free Fire account.</p>
+          </div>
+
+          <form class="apply-form" id="vbadge-apply-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="vb-ign">In-Game Name (IGN)</label>
+                <input type="text" id="vb-ign" required minlength="3" maxlength="20" placeholder="e.g. Striker_NG" />
+              </div>
+              <div class="form-field">
+                <label for="vb-uid">Free Fire UID</label>
+                <input type="text" id="vb-uid" required inputmode="numeric" pattern="[0-9]{8,12}" maxlength="12" placeholder="8–12 digit UID" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="vb-region">Server Region</label>
+                <select id="vb-region">
+                  <option value="AFR">Africa (AFR)</option>
+                  <option value="IND">India (IND)</option>
+                  <option value="LATAM">LATAM</option>
+                  <option value="SEA">SEA</option>
+                  <option value="MENA">MENA</option>
+                  <option value="EU">Europe (EU)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="vb-tier">Badge Category</label>
+                <select id="vb-tier">
+                  <option value="Creator Gold">Creator Gold</option>
+                  <option value="Esports Pro">Esports Pro</option>
+                  <option value="Official Partner">Official Partner</option>
+                  <option value="Community Lead">Community Lead</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="vb-guild">Guild Name</label>
+                <input type="text" id="vb-guild" maxlength="24" placeholder="e.g. Apex Lagos" />
+              </div>
+              <div class="form-field">
+                <label for="vb-handle">YouTube / TikTok / Twitch Handle</label>
+                <input type="text" id="vb-handle" required maxlength="32" placeholder="@yourhandle" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="vb-bio">Verification Statement</label>
+              <textarea id="vb-bio" rows="2" maxlength="160" placeholder="Tournament titles, content focus, or guild leadership notes..."></textarea>
+            </div>
+
+            <div class="apply-actions">
+              <button type="submit" class="btn btn-gold" id="vb-submit-btn">Run Eligibility Check &amp; Verify</button>
+              <button type="button" class="btn btn-secondary" id="vb-revoke-btn" hidden>Disable V-Badge</button>
+            </div>
+            <div class="apply-result" id="vb-apply-result" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERBOARD VIEW ==================== -->
+    <section class="view" id="view-leaderboard" aria-label="Player leaderboard">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h1>Community Leaderboards</h1>
+            <p class="section-desc">Live rankings synced with your Level-Up Bots, Aim Drills, and Live Chat XP.</p>
+          </div>
+          <div class="filter-tabs" id="lb-sort-tabs">
+            <button class="filter-tab active" data-sort="xp">XP / Level</button>
+            <button class="filter-tab" data-sort="wins">Wins</button>
+            <button class="filter-tab" data-sort="headshot">Headshot %</button>
+            <button class="filter-tab" data-sort="glory">Guild Glory</button>
+          </div>
+        </div>
+
+        <div class="podium-grid" id="lb-podium"></div>
+
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Region</th>
+                <th>Level</th>
+                <th id="lb-metric-col">Total XP</th>
+                <th>Wins</th>
+                <th>HS %</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-text">BOOYAH<span>HQ</span></div>
+        <p class="footer-note">Fan-made Free Fire community hub featuring simulated live squad chat, safe community level-up bots, and a V-Badge showcase. Not affiliated with or endorsed by Garena.</p>
+      </div>
+      <div class="footer-links">
+        <button data-nav="chat">Live Chat</button>
+        <button data-nav="bots">Level-Up Bots</button>
+        <button data-nav="vbadge">V-Badge</button>
+        <button data-nav="leaderboard">Leaderboard</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Player / V-Badge Verification Profile Modal -->
+  <div class="modal-backdrop" id="player-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <button class="modal-close" data-close="player-modal" aria-label="Close modal">&times;</button>
+      <div id="player-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Profile Settings Modal -->
+  <div class="modal-backdrop" id="profile-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="prof-modal-title">
+      <button class="modal-close" data-close="profile-modal" aria-label="Close modal">&times;</button>
+      <h2 id="prof-modal-title">Player Profile &amp; Settings</h2>
+      <form id="profile-form" class="modal-form">
+        <div class="avatar-picker" id="avatar-picker"></div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="prof-ign">In-Game Name</label>
+            <input type="text" id="prof-ign" required minlength="3" maxlength="20" />
+          </div>
+          <div class="form-field">
+            <label for="prof-uid">Free Fire UID</label>
+            <input type="text" id="prof-uid" inputmode="numeric" maxlength="12" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="prof-guild">Guild Name</label>
+            <input type="text" id="prof-guild" maxlength="24" />
+          </div>
+          <div class="form-field">
+            <label for="prof-region">Server Region</label>
+            <select id="prof-region">
+              <option value="AFR">Africa (AFR)</option>
+              <option value="IND">India (IND)</option>
+              <option value="LATAM">LATAM</option>
+              <option value="SEA">SEA</option>
+              <option value="MENA">MENA</option>
+              <option value="EU">Europe (EU)</option>
+            </select>
+          </div>
+        </div>
+        <div class="profile-vbadge-switch">
+          <div>
+            <strong>V-Badge Preview</strong>
+            <span class="field-hint">Toggle your verified badge across chat &amp; leaderboards</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="prof-vbadge-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+          <button type="button" class="btn btn-ghost danger-txt" id="reset-data-btn">Reset Demo Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AimDrill Bot Firing Range Modal -->
+  <div class="modal-backdrop" id="aim-modal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="aim-modal-title">
+      <button class="modal-close" data-close="aim-modal" aria-label="Close modal">&times;</button>
+      <div class="aim-head">
+        <div>
+          <h2 id="aim-modal-title">AimDrill Bot — Headshot Reflex Range</h2>
+          <p class="panel-desc">Tap targets before they fade. Hit the golden inner core for critical headshot bonus points and XP.</p>
+        </div>
+        <div class="aim-stats-row">
+          <div><span class="aim-lbl">Time</span><strong class="mono-num" id="aim-time">15.0s</strong></div>
+          <div><span class="aim-lbl">Score</span><strong class="mono-num amber-txt" id="aim-score">0</strong></div>
+          <div><span class="aim-lbl">Headshots</span><strong class="mono-num gold-txt" id="aim-hs">0</strong></div>
+        </div>
+      </div>
+      <div class="aim-arena" id="aim-arena">
+        <div class="aim-overlay" id="aim-overlay">
+          <p id="aim-result-text">15-second tactical reflex drill. Ready to deploy?</p>
+          <button class="btn btn-primary" id="aim-start-btn">Start Drill</button>
+        </div>
+      </div>
+      <div class="aim-footer" id="aim-sens-tip">Recommended Baseline: General 185 &middot; Red Dot 168 &middot; 2x Scope 142 &middot; 4x Scope 118</div>
+    </div>
+  </div>
+
+  <!-- RoomHost Bot Modal -->
+  <div class="modal-backdrop" id="room-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="room-modal-title">
+      <button class="modal-close" data-close="room-modal" aria-label="Close modal">&times;</button>
+      <h2 id="room-modal-title">RoomHost Bot — Create Custom Room</h2>
+      <form id="room-form" class="modal-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="room-map">Map</label>
+            <select id="room-map">
+              <option value="Bermuda">Bermuda</option>
+              <option value="Purgatory">Purgatory</option>
+              <option value="Kalahari">Kalahari</option>
+              <option value="Alpine">Alpine</option>
+              <option value="NeXTerra">NeXTerra</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="room-mode">Mode</label>
+            <select id="room-mode">
+              <option value="4v4 Clash Squad">4v4 Clash Squad</option>
+              <option value="Solo Battle Royale">Solo Battle Royale</option>
+              <option value="Squad BR Scrim">Squad BR Scrim</option>
+              <option value="1v1 Sniper Duel">1v1 Sniper Duel</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="room-ammo">Preset Rules</label>
+            <select id="room-ammo">
+              <option value="Unlimited Gloo / 500 HP">Unlimited Gloo / 500 HP</option>
+              <option value="Esports Tournament Rules">Esports Tournament Rules</option>
+              <option value="Headshot Only / Desert Eagle">Headshot Only / Desert Eagle</option>
+              <option value="Standard Ranked Preset">Standard Ranked Preset</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="room-slots">Slots</label>
+            <select id="room-slots">
+              <option value="8">8 Players</option>
+              <option value="12">12 Players</option>
+              <option value="48">48 Players</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Generate &amp; Post to #custom-rooms (+35 XP)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Level Up Celebration Banner -->
+  <div class="levelup-banner" id="levelup-banner" hidden>
+    <div class="levelup-inner">
+      <span class="levelup-kicker">Level Up</span>
+      <h2 id="levelup-title">Reached Level 13!</h2>
+      <p id="levelup-sub">Reward unlocked: +150 Booyah Coins</p>
+      <button class="btn btn-gold btn-sm" id="levelup-close-btn">Continue</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
